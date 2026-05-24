@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON BEAST FITNESS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:#050505;color:white;overflow-x:hidden;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-thumb{background:#ff3c00;border-radius:20px;}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;animation:fadeIn 0.4s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== NAVBAR ===== */
+nav{position:fixed;top:0;left:0;width:100%;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(0,0,0,0.55);backdrop-filter:blur(14px);}
+.logo{font-size:34px;font-weight:900;color:white;cursor:pointer;text-decoration:none;}
+.logo span{color:#ff3c00;}
+.nav-links{display:flex;gap:35px;}
+.nav-links a{text-decoration:none;color:white;font-weight:500;transition:0.3s;cursor:pointer;background:none;border:none;font-size:16px;font-family:'Poppins',sans-serif;}
+.nav-links a:hover,.nav-links a.active{color:#ff3c00;}
+.menu-btn{display:none;font-size:34px;cursor:pointer;background:none;border:none;color:white;}
+
+/* ===== BUTTONS ===== */
+.btn{padding:16px 38px;border-radius:60px;text-decoration:none;font-weight:600;transition:0.4s;display:inline-block;cursor:pointer;border:none;font-size:16px;font-family:'Poppins',sans-serif;}
+.btn:hover{transform:translateY(-5px);}
+.btn-primary{background:#ff3c00;color:white;}
+.btn-secondary{border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:white;}
+
+/* ===== PAGE HERO (inner pages) ===== */
+.page-hero{min-height:45vh;display:flex;justify-content:center;align-items:center;padding:160px 8% 80px;background-size:cover;background-position:center;text-align:center;}
+.page-hero h1{font-size:72px;font-weight:900;margin-bottom:15px;}
+.page-hero span{color:#ff3c00;}
+.page-hero p{font-size:20px;color:#ccc;}
+
+/* ===== SECTION COMMON ===== */
+.section{padding:100px 8%;}
+.section-title{text-align:center;margin-bottom:70px;}
+.section-title h2{font-size:58px;margin-bottom:15px;}
+.section-title p{font-size:20px;color:#bbb;}
+
+/* ===== HOME HERO ===== */
+.hero{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:120px 8%;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop');background-size:cover;background-position:center;}
+.hero-container{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-text h1{font-size:90px;line-height:100px;font-weight:900;margin-bottom:25px;}
+.hero-text span{color:#ff3c00;}
+.hero-text p{font-size:20px;line-height:38px;color:#d7d7d7;margin-bottom:40px;}
+.hero-buttons{display:flex;gap:20px;flex-wrap:wrap;}
+
+/* ===== SLIDER ===== */
+.slider{position:relative;width:100%;height:520px;overflow:hidden;border-radius:35px;box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+.slides{display:flex;width:400%;height:100%;animation:slide 16s infinite;}
+.slides img{width:25%;height:100%;object-fit:cover;}
+@keyframes slide{0%{transform:translateX(0%)}20%{transform:translateX(0%)}25%{transform:translateX(-25%)}45%{transform:translateX(-25%)}50%{transform:translateX(-50%)}70%{transform:translateX(-50%)}75%{transform:translateX(-75%)}95%{transform:translateX(-75%)}100%{transform:translateX(0%)}}
+
+/* ===== TRAINERS (home) ===== */
+.trainers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;}
+.trainer-card{background:#111;border-radius:30px;overflow:hidden;transition:0.4s;border:1px solid rgba(255,255,255,0.05);}
+.trainer-card:hover{transform:translateY(-10px);border-color:#ff3c00;}
+.trainer-card img{width:100%;height:350px;object-fit:cover;}
+.trainer-content{padding:28px;}
+.trainer-content h3{font-size:26px;margin-bottom:8px;}
+.trainer-content .role{color:#ff3c00;font-weight:600;font-size:14px;margin-bottom:10px;}
+.trainer-content p{color:#aaa;line-height:26px;font-size:15px;}
+.trainer-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.tag{background:#1a0800;border:1px solid #ff3c00;color:#ff3c00;padding:4px 12px;border-radius:20px;font-size:12px;}
+
+/* ===== TRANSFORMATION ===== */
+.transform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.transform-card{position:relative;overflow:hidden;border-radius:30px;height:420px;}
+.transform-card img{width:100%;height:100%;object-fit:cover;transition:0.5s;}
+.transform-card:hover img{transform:scale(1.08);}
+
+/* ===== PROGRAMS ===== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px;}
+.service-card{background:#111;padding:40px;border-radius:30px;transition:0.4s;border:1px solid rgba(255,255,255,0.05);}
+.service-card:hover{transform:translateY(-12px);border-color:#ff3c00;}
+.service-icon{font-size:55px;margin-bottom:22px;color:#ff3c00;}
+.service-card h3{font-size:28px;margin-bottom:12px;}
+.service-card p{line-height:30px;color:#cfcfcf;}
+
+/* ===== PLANS ===== */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:35px;}
+.price-card{background:#111;padding:45px;border-radius:30px;text-align:center;border:1px solid rgba(255,255,255,0.05);transition:0.4s;position:relative;}
+.price-card:hover{transform:translateY(-10px);border-color:#ff3c00;}
+.price-card.featured{border-color:#ff3c00;background:#1a0800;}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#ff3c00;color:white;padding:6px 20px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:1px;white-space:nowrap;}
+.price-card h3{font-size:30px;margin-bottom:12px;}
+.price{font-size:58px;font-weight:800;color:#ff3c00;margin-bottom:5px;}
+.price-sub{font-size:15px;color:#888;margin-bottom:22px;}
+.features{list-style:none;text-align:left;margin-bottom:30px;}
+.features li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#d4d4d4;display:flex;align-items:center;gap:12px;font-size:15px;}
+.features li i{color:#ff3c00;font-size:13px;flex-shrink:0;}
+.btn-full{width:100%;text-align:center;}
+
+/* ===== GALLERY ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;}
+.gallery-item{position:relative;overflow:hidden;border-radius:25px;cursor:pointer;}
+.gallery-item img{width:100%;height:300px;object-fit:cover;transition:0.5s;display:block;}
+.gallery-item:hover img{transform:scale(1.08);}
+.gallery-overlay{position:absolute;inset:0;background:rgba(255,60,0,0);transition:0.4s;display:flex;align-items:center;justify-content:center;}
+.gallery-item:hover .gallery-overlay{background:rgba(255,60,0,0.25);}
+.gallery-overlay i{color:white;font-size:38px;opacity:0;transition:0.4s;}
+.gallery-item:hover .gallery-overlay i{opacity:1;}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.93);z-index:9999;justify-content:center;align-items:center;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:18px;object-fit:contain;}
+.lightbox-close{position:absolute;top:25px;right:35px;font-size:44px;color:white;cursor:pointer;transition:0.3s;line-height:1;}
+.lightbox-close:hover{color:#ff3c00;}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.contact-info h2{font-size:40px;margin-bottom:28px;}
+.info-item{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px;background:#111;padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,0.05);}
+.info-item i{font-size:26px;color:#ff3c00;margin-top:4px;flex-shrink:0;}
+.info-item h4{font-size:17px;margin-bottom:5px;}
+.info-item p{color:#aaa;line-height:24px;font-size:15px;}
+.cta-buttons{display:flex;gap:18px;flex-wrap:wrap;margin-top:35px;}
+.contact-form{background:#111;padding:45px;border-radius:30px;border:1px solid rgba(255,255,255,0.05);}
+.contact-form h2{font-size:34px;margin-bottom:28px;}
+.form-group{margin-bottom:22px;}
+.form-group label{display:block;margin-bottom:7px;font-weight:500;color:#ccc;font-size:15px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;color:white;font-size:15px;font-family:'Poppins',sans-serif;transition:0.3s;outline:none;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:#ff3c00;}
+.form-group textarea{height:140px;resize:vertical;}
+.form-group select option{background:#1a1a1a;}
+
+/* ===== CTA STRIP ===== */
+.cta-strip{background:#111;border-radius:30px;padding:70px;text-align:center;margin:0 8% 80px;}
+.cta-strip h2{font-size:46px;margin-bottom:18px;}
+.cta-strip p{font-size:18px;color:#ccc;margin-bottom:32px;}
+
+/* ===== FOOTER ===== */
+footer{padding:35px;text-align:center;color:#777;border-top:1px solid rgba(255,255,255,0.05);}
+
+/* ===== MOBILE NAV OVERLAY ===== */
+.mobile-menu{display:none;position:fixed;inset:0;background:#050505;z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:40px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{text-decoration:none;color:white;font-size:26px;font-weight:700;transition:0.3s;}
+.mobile-menu a:hover,.mobile-menu a.active{color:#ff3c00;}
+.close-btn{position:absolute;top:25px;right:30px;font-size:40px;cursor:pointer;color:white;background:none;border:none;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+  .hero-container{grid-template-columns:1fr;}
+  .hero-text{text-align:center;}
+  .hero-buttons{justify-content:center;}
+  .hero-text h1{font-size:60px;line-height:72px;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:18px 20px;}
+  .menu-btn{display:block;}
+  .nav-links{display:none;}
+  .hero{padding-top:150px;}
+  .hero-text h1{font-size:42px;line-height:54px;}
+  .hero-text p{font-size:17px;line-height:30px;}
+  .page-hero h1{font-size:42px;line-height:54px;}
+  .section-title h2{font-size:38px;}
+  .section{padding:80px 20px;}
+  .slider{height:320px;}
+  .contact-form{padding:28px 20px;}
+  .cta-strip{padding:50px 25px;margin:0 20px 60px;}
+  .cta-buttons .btn{width:100%;text-align:center;}
+  .hero-buttons .btn{width:100%;text-align:center;}
+  .btn-full{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo" onclick="showPage('home')">IRON <span>BEAST</span></div>
+  <button class="menu-btn" onclick="openMobileMenu()">☰</button>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+    <a onclick="showPage('programs')" id="nav-programs">Programs</a>
+    <a onclick="showPage('trainers')" id="nav-trainers">Trainers</a>
+    <a onclick="showPage('plans')" id="nav-plans">Training Plans</a>
+    <a onclick="showPage('gallery')" id="nav-gallery">Gallery</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="closeMobileMenu()">✕</button>
+  <a onclick="showPage('home');closeMobileMenu()" id="mob-home" class="active">Home</a>
+  <a onclick="showPage('programs');closeMobileMenu()" id="mob-programs">Programs</a>
+  <a onclick="showPage('trainers');closeMobileMenu()" id="mob-trainers">Trainers</a>
+  <a onclick="showPage('plans');closeMobileMenu()" id="mob-plans">Training Plans</a>
+  <a onclick="showPage('gallery');closeMobileMenu()" id="mob-gallery">Gallery</a>
+  <a onclick="showPage('contact');closeMobileMenu()" id="mob-contact">Contact</a>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: HOME -->
+<!-- ========================================================= -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>BUILD YOUR <span>DREAM BODY</span></h1>
+        <p>Premium fitness center with world-class trainers, modern gym equipment, body transformation programs, personal coaching and luxury workout experience.</p>
+        <div class="hero-buttons">
+          <button onclick="showPage('plans')" class="btn btn-primary">Join Now</button>
+          <button onclick="showPage('contact')" class="btn btn-secondary">Contact Us</button>
+        </div>
+      </div>
+      <div class="slider">
+        <div class="slides">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop" alt="Gym 1">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop" alt="Gym 2">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop" alt="Gym 3">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1400&auto=format&fit=crop" alt="Gym 4">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expert Trainers preview -->
+  <div class="section">
+    <div class="section-title">
+      <h2>Expert Trainers</h2>
+      <p>Train with certified fitness professionals</p>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1400&auto=format&fit=crop" alt="Rahul">
+        <div class="trainer-content">
+          <h3>Rahul</h3>
+          <div class="role">Head Strength Coach</div>
+          <p>Professional bodybuilding and transformation expert with 10+ years experience.</p>
+          <div class="trainer-tags"><span class="tag">Bodybuilding</span><span class="tag">Strength</span></div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1400&auto=format&fit=crop" alt="Priya">
+        <div class="trainer-content">
+          <h3>Priya</h3>
+          <div class="role">Women's Fitness Specialist</div>
+          <p>Women's fitness and yoga specialist certified in HIIT and mindful movement.</p>
+          <div class="trainer-tags"><span class="tag">Yoga</span><span class="tag">HIIT</span></div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1400&auto=format&fit=crop" alt="Arjun">
+        <div class="trainer-content">
+          <h3>Arjun</h3>
+          <div class="role">Powerlifting & Endurance Coach</div>
+          <p>Certified powerlifting and endurance trainer specializing in competition prep.</p>
+          <div class="trainer-tags"><span class="tag">Powerlifting</span><span class="tag">Endurance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transformation Stories -->
+  <div class="section" style="padding-top:0;">
+    <div class="section-title">
+      <h2>Transformation Stories</h2>
+      <p>Real body transformation journeys from our members</p>
+    </div>
+    <div class="transform-grid">
+      <div class="transform-card"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1400&auto=format&fit=crop" alt="T1"></div>
+      <div class="transform-card"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop" alt="T2"></div>
+      <div class="transform-card"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1400&auto=format&fit=crop" alt="T3"></div>
+    </div>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: PROGRAMS -->
+<!-- ========================================================= -->
+<div class="page" id="page-programs">
+
+  <div class="page-hero" style="background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.82)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop');">
+    <div>
+      <h1>Fitness <span>Programs</span></h1>
+      <p>Transform your body with professional training programs</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-dumbbell"></i></div>
+        <h3>Weight Training</h3>
+        <p>Professional strength and muscle-building workouts with modern gym equipment. Designed for all fitness levels from beginner to advanced.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <h3>Cardio Fitness</h3>
+        <p>Burn calories and improve stamina with advanced cardio programs featuring top-of-the-line treadmills, bikes, and rowers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-fire"></i></div>
+        <h3>Fat Loss</h3>
+        <p>High intensity transformation plans for effective weight loss. HIIT, circuit training, and metabolic conditioning to torch fat fast.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-person-running"></i></div>
+        <h3>Functional Training</h3>
+        <p>Improve your real-world movement, strength, and coordination with functional fitness exercises used by elite athletes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-spa"></i></div>
+        <h3>Yoga & Flexibility</h3>
+        <p>Reduce stress, improve flexibility, and boost mental clarity with guided yoga and stretching sessions by certified instructors.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fa-solid fa-trophy"></i></div>
+        <h3>Competition Prep</h3>
+        <p>Specialized programs for bodybuilding and powerlifting competitions. Peak week coaching and stage-ready transformation plans.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <h2>Ready to Start?</h2>
+    <p>Choose a plan that fits your goals and get started today.</p>
+    <button onclick="showPage('plans')" class="btn btn-primary">View Membership Plans</button>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: TRAINERS -->
+<!-- ========================================================= -->
+<div class="page" id="page-trainers">
+
+  <div class="page-hero" style="background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.82)),url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1400&auto=format&fit=crop');">
+    <div>
+      <h1>Expert <span>Trainers</span></h1>
+      <p>Train with certified fitness professionals who deliver real results</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1400&auto=format&fit=crop" alt="Rahul">
+        <div class="trainer-content">
+          <h3>Rahul Fitness Coach</h3>
+          <div class="role">Head Strength Coach</div>
+          <p>Professional bodybuilding and body transformation expert with 10+ years coaching athletes and beginners alike.</p>
+          <div class="trainer-tags"><span class="tag">Bodybuilding</span><span class="tag">Strength</span><span class="tag">Transformation</span></div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1400&auto=format&fit=crop" alt="Priya">
+        <div class="trainer-content">
+          <h3>Priya Fitness Trainer</h3>
+          <div class="role">Women's Fitness Specialist</div>
+          <p>Women's fitness and yoga specialist certified in prenatal fitness, HIIT, and mindful movement for holistic wellness.</p>
+          <div class="trainer-tags"><span class="tag">Yoga</span><span class="tag">HIIT</span><span class="tag">Wellness</span></div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1400&auto=format&fit=crop" alt="Arjun">
+        <div class="trainer-content">
+          <h3>Arjun Strength Coach</h3>
+          <div class="role">Powerlifting & Endurance Coach</div>
+          <p>Certified powerlifting and endurance trainer specializing in competition prep, athletic performance, and functional strength.</p>
+          <div class="trainer-tags"><span class="tag">Powerlifting</span><span class="tag">Endurance</span><span class="tag">Competition</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <h2>Train With the Best</h2>
+    <p>Book a personal session with any of our expert coaches today.</p>
+    <button onclick="showPage('contact')" class="btn btn-primary">Contact Us</button>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: TRAINING PLANS -->
+<!-- ========================================================= -->
+<div class="page" id="page-plans">
+
+  <div class="page-hero" style="background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.82)),url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1400&auto=format&fit=crop');">
+    <div>
+      <h1>Membership <span>Plans</span></h1>
+      <p>Affordable premium fitness memberships for every goal</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Basic Plan</h3>
+        <div class="price">₹999</div>
+        <div class="price-sub">per month</div>
+        <ul class="features">
+          <li><i class="fa-solid fa-check"></i> Full Gym Access</li>
+          <li><i class="fa-solid fa-check"></i> Cardio Area</li>
+          <li><i class="fa-solid fa-check"></i> Locker Facility</li>
+          <li><i class="fa-solid fa-check"></i> Basic Equipment</li>
+          <li><i class="fa-solid fa-check"></i> Group Classes (2/week)</li>
+        </ul>
+        <button onclick="showPage('contact')" class="btn btn-secondary btn-full">Get Started</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="badge">MOST POPULAR</div>
+        <h3>Premium Plan</h3>
+        <div class="price">₹1999</div>
+        <div class="price-sub">per month</div>
+        <ul class="features">
+          <li><i class="fa-solid fa-check"></i> Personal Training (4 sessions)</li>
+          <li><i class="fa-solid fa-check"></i> Nutrition Guidance</li>
+          <li><i class="fa-solid fa-check"></i> Full Gym Access</li>
+          <li><i class="fa-solid fa-check"></i> All Group Classes</li>
+          <li><i class="fa-solid fa-check"></i> Body Composition Analysis</li>
+        </ul>
+        <button onclick="showPage('contact')" class="btn btn-primary btn-full">Get Started</button>
+      </div>
+
+      <div class="price-card">
+        <h3>Elite Plan</h3>
+        <div class="price">₹2999</div>
+        <div class="price-sub">per month</div>
+        <ul class="features">
+          <li><i class="fa-solid fa-check"></i> VIP Personal Training (daily)</li>
+          <li><i class="fa-solid fa-check"></i> Body Transformation Program</li>
+          <li><i class="fa-solid fa-check"></i> Premium Support 24/7</li>
+          <li><i class="fa-solid fa-check"></i> Custom Meal Plans</li>
+          <li><i class="fa-solid fa-check"></i> Supplement Guidance</li>
+        </ul>
+        <button onclick="showPage('contact')" class="btn btn-secondary btn-full">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: GALLERY -->
+<!-- ========================================================= -->
+<div class="page" id="page-gallery">
+
+  <div class="page-hero" style="background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.82)),url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop');">
+    <div>
+      <h1>Gym <span>Gallery</span></h1>
+      <p>Premium fitness atmosphere and modern equipment</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1400&auto=format&fit=crop" alt="Gallery 1">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1400&auto=format&fit=crop" alt="Gallery 2">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1400&auto=format&fit=crop" alt="Gallery 3">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1400&auto=format&fit=crop" alt="Gallery 4">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1400&auto=format&fit=crop" alt="Gallery 5">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1400&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?q=80&w=1400&auto=format&fit=crop" alt="Gallery 6">
+        <div class="gallery-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ========================================================= -->
+<!-- PAGE: CONTACT -->
+<!-- ========================================================= -->
+<div class="page" id="page-contact">
+
+  <div class="page-hero" style="background:linear-gradient(rgba(0,0,0,0.72),rgba(0,0,0,0.82)),url('https://images.unsplash.com/photo-1549476464-37392f717541?q=80&w=1400&auto=format&fit=crop');">
+    <div>
+      <h1>Get In <span>Touch</span></h1>
+      <p>Start your fitness journey with us today</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Contact Information</h2>
+        <div class="info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <div><h4>Our Location</h4><p>Vijayawada, Andhra Pradesh, India</p></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-phone"></i>
+          <div><h4>Phone Number</h4><p>+91 9493342145</p></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <div><h4>WhatsApp</h4><p>Chat with us instantly<br>+91 9493342145</p></div>
+        </div>
+        <div class="info-item">
+          <i class="fa-solid fa-clock"></i>
+          <div><h4>Working Hours</h4><p>Mon–Sat: 5:00 AM – 10:00 PM<br>Sunday: 6:00 AM – 8:00 PM</p></div>
+        </div>
+        <div class="cta-buttons">
+          <a href="tel:9493342145" class="btn btn-primary">📞 Call Now</a>
+          <a href="https://wa.me/919493342145" target="_blank" class="btn btn-secondary">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="cf-name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="cf-phone" placeholder="+91 XXXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Interested In</label>
+          <select id="cf-plan">
+            <option>Basic Plan – ₹999/mo</option>
+            <option>Premium Plan – ₹1999/mo</option>
+            <option>Elite Plan – ₹2999/mo</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cf-msg" placeholder="Tell us about your fitness goals..."></textarea>
+        </div>
+        <button onclick="submitForm()" class="btn btn-primary btn-full">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>IRON BEAST FITNESS © 2026 • Premium Gym Website</footer>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightbox-img" src="" alt="Gallery Image">
+</div>
+
+<!-- ========================================================= -->
+<!-- INTERNAL JAVASCRIPT -->
+<!-- ========================================================= -->
+<script>
+  // ── Page Navigation ──────────────────────────────────────
+  const pages = ['home','programs','trainers','plans','gallery','contact'];
+
+  function showPage(name) {
+    // Hide all pages
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('active');
+      const navEl = document.getElementById('nav-' + p);
+      const mobEl = document.getElementById('mob-' + p);
+      if (navEl) navEl.classList.remove('active');
+      if (mobEl) mobEl.classList.remove('active');
+    });
+
+    // Show target page
+    document.getElementById('page-' + name).classList.add('active');
+    const navEl = document.getElementById('nav-' + name);
+    const mobEl = document.getElementById('mob-' + name);
+    if (navEl) navEl.classList.add('active');
+    if (mobEl) mobEl.classList.add('active');
+
+    // Scroll to top (feels like a new page)
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Mobile Menu ───────────────────────────────────────────
+  function openMobileMenu() {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Lightbox ──────────────────────────────────────────────
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── Contact Form ──────────────────────────────────────────
+  function submitForm() {
+    const name = document.getElementById('cf-name').value.trim();
+    const phone = document.getElementById('cf-phone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    alert('Thank you, ' + name + '! We will contact you shortly on ' + phone + '. 💪');
+    document.getElementById('cf-name').value = '';
+    document.getElementById('cf-phone').value = '';
+    document.getElementById('cf-msg').value = '';
+  }
+</script>
+
+</body>
+</html>
